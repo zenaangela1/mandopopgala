@@ -96,34 +96,6 @@
     <p class="purchase-disclaimer" style="display:none" style="display:none" hidden>Penting: menekan tombol konfirmasi tidak otomatis menjadikan pembayaran berhasil. Status hanya dapat berubah menjadi PAYMENT SUCCESSFUL setelah petugas memverifikasi dana yang diterima.</p>
     <a class="text-button link-button" href="index.html">Kembali ke halaman utama</a>
   </section>
-  <section class="purchase-card" id="orderStep">
-    <h2>1. Pilih Tiket Anda</h2>
-    <p class="card-intro">Pilih kategori tiket sesuai daftar harga berikut.</p>
-    <div class="price-list">
-      <label class="price-option"><input type="radio" name="category" value="Green" data-price="1050000"><span><b>Green</b><small>Area Green</small></span><strong>Rp1.050.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Bronze" data-price="1250000"><span><b>Bronze</b><small>Area Bronze</small></span><strong>Rp1.250.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Silver" data-price="1650000"><span><b>Silver</b><small>Area Silver</small></span><strong>Rp1.650.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Gold" data-price="2100000"><span><b>Gold</b><small>Area Gold</small></span><strong>Rp2.100.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Platinum" data-price="2450000"><span><b>Platinum</b><small>Area Platinum</small></span><strong>Rp2.450.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Diamond VIP" data-price="2950000"><span><b>Diamond VIP</b><small>Area Diamond VIP</small></span><strong>Rp2.950.000</strong></label>
-      <label class="price-option"><input type="radio" name="category" value="Super VVIP" data-price="4000000"><span><b>Super VVIP</b><small>Area Super VVIP</small></span><strong>Rp4.000.000</strong></label>
-    </div>
-    <div class="buyer-fields">
-      <label>Nama lengkap<input id="buyerName" type="text" autocomplete="name" required placeholder="Nama sesuai identitas"></label>
-      <label>Nomor WhatsApp<input id="buyerPhone" type="tel" autocomplete="tel" required placeholder="Contoh: 081234567890"></label>
-      <label>Jumlah tiket<input id="ticketQty" type="number" min="1" max="8" value="1" required></label>
-    </div>
-    <div class="order-summary">
-      <div><span>Harga tiket</span><strong id="basePrice">Belum dipilih</strong></div>
-      <div><span>Jumlah tiket</span><strong id="qtyLabel">1</strong></div>
-      <div class="summary-total"><span>Total harga tiket</span><strong id="grandTotal">-</strong></div>
-    </div>
-    <p class="purchase-disclaimer" style="display:none" style="display:none" hidden>Total dihitung dari harga kategori tiket dikalikan jumlah tiket. Pajak atau biaya lain hanya berlaku apabila diinformasikan secara resmi oleh penyelenggara.</p>
-    <button class="primary-button purchase-button" id="continuePayment" type="button">LANJUT KE PEMBAYARAN <span>→</span></button>
-    <p class="form-error" id="orderError" role="alert"></p>
-  </section>
-
-
   <section class="purchase-card queue-card" id="queueStep" hidden>
     <div class="queue-icon" aria-hidden="true">⌛</div>
     <p class="eyebrow">Pre-payment Queue</p>
