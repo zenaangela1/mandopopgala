@@ -27,9 +27,9 @@ export default function Hero() {
         {event.name} — {event.date}, {event.venue}, {event.city}
       </h1>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-24 pb-14 sm:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-0 pt-0 pb-10 sm:px-6">
         {/* ── Event poster (centerpiece) ── */}
-        <div className="gold-poster-frame w-full max-w-[430px] sm:max-w-[520px] lg:max-w-[680px]">
+        <div className="gold-poster-frame w-full max-w-full sm:max-w-[680px] lg:max-w-[820px]">
           <Image
             src="/images/banner.png"
             alt={`Poster ${event.name} — Hai Lai A Mu, Desy Huang, Nicholas Teo`}
