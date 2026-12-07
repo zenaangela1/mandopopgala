@@ -35,7 +35,7 @@
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function summaryMarkup(o) {
-    return `<div><span>Nama pemesan</span><strong>${escapeHtml(o.name)}</strong></div>
+    return `<div><span>Nama pemesan</span><strong>${escapeHtml(o.name)}</strong></div>${o.email ? `<div><span>Email</span><strong>${escapeHtml(o.email)}</strong></div>` : ""}
       <div><span>Kategori</span><strong>${escapeHtml(o.category)}</strong></div>
       <div><span>Jumlah tiket</span><strong>${o.quantity} tiket</strong></div>
       <div><span>Total harga tiket</span><strong>${money(o.subtotal)}</strong></div>
@@ -49,6 +49,7 @@
     const chosen = selectedCategory();
     const name = $("buyerName").value.trim();
     const phone = $("buyerPhone").value.trim();
+  const email = $("buyerEmail") ? $("buyerEmail").value.trim() : "";
     const quantity = Math.max(1, Math.min(8, Number($("ticketQty").value) || 1));
     if (!chosen || !name || !phone) {
       $("orderError").textContent = "Lengkapi nama, nomor WhatsApp, pilih kategori tiket, dan jumlah tiket terlebih dahulu.";
@@ -58,7 +59,7 @@
     const subtotal = prices[chosen.value] * quantity;
     order = {
       code: "AGM-" + Date.now().toString().slice(-8),
-      name, phone, category: chosen.value, quantity, subtotal, total: subtotal
+      name, phone, email, category: chosen.value, quantity, subtotal, total: subtotal
     };
     $("queueNumber").textContent = order.code;
     $("queueOrderInfo").textContent = order.category + " · " + order.quantity + " tiket";
