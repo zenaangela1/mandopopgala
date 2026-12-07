@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { event } from "@/lib/content";
-import Countdown from "./Countdown";
 
 export default function Hero() {
   return (
@@ -49,10 +48,6 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* ── Countdown ── */}
-        <div className="mt-7">
-          <Countdown iso={event.ticketSaleISO} />
-        </div>
 
         {/* ── GET TICKETS button ── */}
         <a
