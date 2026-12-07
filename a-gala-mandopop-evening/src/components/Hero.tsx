@@ -10,7 +10,6 @@ export default function Hero() {
 
       {/* Warm radial gold glow behind the poster */}
       <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[90vh] w-[130vw] -translate-x-1/2"
         style={{
           background:
             "radial-gradient(ellipse 50% 45% at 50% 32%, rgba(212,175,106,0.16), transparent 70%)",
@@ -42,9 +41,9 @@ export default function Hero() {
 
         {/* ── Ticket sale announcement ── */}
         <div className="mt-9 text-center">
-          <p className="label-caps">Ticket Starting On Sale</p>
-          <p className="mt-3 font-serif text-2xl font-light uppercase tracking-[0.12em] text-gold-light sm:text-3xl">
-            8 Dec 2026 <span className="text-gold/60">AT</span> 11.59 AM WIB
+          <p className="font-serif text-lg sm:text-xl font-medium uppercase tracking-[0.06em] text-gold-light">TICKET STARTING ON SALE</p>
+          <p className="mt-1.5 font-serif text-lg sm:text-xl font-medium uppercase tracking-[0.06em] text-gold-light">
+            8 Dec 2026 <span className="text-gold-light">AT</span> 11.59 AM WIB
           </p>
         </div>
 
@@ -53,10 +52,9 @@ export default function Hero() {
         <a
           id="tickets"
           href="/purchase.html"
-          className="group mt-10 flex w-full max-w-[520px] items-center justify-center gap-3 border border-gold/70 bg-[#1b1510] px-8 py-5 font-serif text-base uppercase tracking-[0.45em] text-gold-light shadow-[0_0_25px_rgba(212,175,106,0.15)] transition-all duration-300 hover:border-gold hover:bg-gold/15 hover:shadow-[0_0_45px_rgba(212,175,106,0.35)]"
+          className="group mt-7 flex w-full max-w-[340px] items-center justify-center border border-gold/80 bg-[#1b1510] px-6 py-3 font-serif text-xl sm:text-2xl font-semibold uppercase tracking-[0.14em] text-gold-light shadow-[0_0_25px_rgba(212,175,106,0.15)] transition-all duration-300 hover:border-gold hover:bg-gold/15 hover:shadow-[0_0_45px_rgba(212,175,106,0.35)]"
         >
           Get Tickets
-          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </a>
       </div>
     </section>
