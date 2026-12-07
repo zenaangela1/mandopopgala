@@ -24,9 +24,9 @@ function SocialIcon({ kind }: { kind: "instagram" | "facebook" | "tiktok" }) {
 
 export default function Contact() {
   const socialLinks: { kind: "instagram" | "facebook" | "tiktok"; href: string }[] = [
-    { kind: "instagram", href: event.socials?.instagram || "https://instagram.com/colorasialive" },
-    { kind: "facebook", href: event.socials?.facebook || "https://facebook.com/colorasialive" },
-    { kind: "tiktok", href: event.socials?.tiktok || "https://tiktok.com/@colorasialive" },
+    { kind: "instagram", href: event.social?.instagram || "https://instagram.com/colorasialive" },
+    { kind: "facebook", href: event.social?.facebook || "https://facebook.com/colorasialive" },
+    { kind: "tiktok", href: event.social?.tiktok || "https://tiktok.com/@colorasialive" },
   ];
 
   return (
