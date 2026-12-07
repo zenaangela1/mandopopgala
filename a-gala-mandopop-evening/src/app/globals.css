@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0705;
+  --foreground: #f5e1bf;
+  --gold: #d4af6a;
+  --gold-light: #f4d9ac;
+  --gold-deep: #735629;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, sans-serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: #0a0705;
+}
+
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0705;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2e1a;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+/* Utility classes */
+.text-gold-gradient {
+  background: linear-gradient(115deg, #f4d9ac 0%, #d4af6a 40%, #f7e7c6 60%, #b08a4f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, #d4af6a, transparent);
+  height: 1px;
+}
+
+.label-caps {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #d4af6a;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* ── Starry sparkle background (hero) ── */
+.stars-layer-1,
+.stars-layer-2 {
+  background-repeat: repeat;
+}
+
+.stars-layer-1 {
+  background-image:
+    radial-gradient(1.8px 1.8px at 12px 24px, rgba(244, 217, 172, 1) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 68px 90px, rgba(255, 236, 200, 0.9) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 130px 40px, rgba(244, 217, 172, 0.8) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 190px 150px, rgba(255, 243, 220, 0.95) 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 240px 70px, rgba(212, 175, 106, 0.85) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 40px 190px, rgba(244, 217, 172, 0.75) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 170px 230px, rgba(255, 236, 200, 0.8) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 220px 200px, rgba(212, 175, 106, 0.95) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 100px 130px, rgba(255, 243, 220, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 255px 245px, rgba(244, 217, 172, 0.8) 50%, transparent 51%);
+  background-size: 280px 280px;
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+
+.stars-layer-2 {
+  background-image:
+    radial-gradient(1.3px 1.3px at 25px 60px, rgba(255, 243, 220, 0.75) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 95px 20px, rgba(244, 217, 172, 0.65) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 150px 120px, rgba(212, 175, 106, 0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 210px 30px, rgba(255, 236, 200, 0.7) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 60px 150px, rgba(244, 217, 172, 0.85) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 120px 210px, rgba(212, 175, 106, 0.65) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 280px 180px, rgba(255, 243, 220, 0.7) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 320px 90px, rgba(244, 217, 172, 0.8) 50%, transparent 51%);
+  background-size: 340px 340px;
+  animation: twinkle 6.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* ── Poster gold frame ── */
+.gold-poster-frame {
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  padding: 10px;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 106, 0.12),
+    0 25px 80px rgba(0, 0, 0, 0.65),
+    0 0 90px rgba(212, 175, 106, 0.1);
+  background: linear-gradient(160deg, #1a130d, #100b08);
+}
+
+/* ── Seating map panel ── */
+.seating-panel {
+  background: radial-gradient(120% 90% at 50% 0%, #4a3317 0%, #2a1c0d 45%, #140e07 100%);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(212, 175, 106, 0.08);
+}
+
+.led-bar {
+  width: 34px;
+  height: 10px;
+  background: #d8d3c6;
+  color: #111;
+  font-size: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.1em;
+}
+
+.stage-box {
+  background: #f4f1ea;
+  color: #1a1a1a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 12px 28px;
+  border: 1px solid #c9c2b2;
+}
+
+.zone {
+  color: #fff;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 12px 0;
+}
+
+.zone-vvip {
+  background: #7a1fd0;
+  width: 46%;
+  margin: 0 auto;
+  border-top: 5px solid #ff4fd8;
+}
+
+.foh-box {
+  background: #0a0a0a;
+  flex: 0.5;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+}

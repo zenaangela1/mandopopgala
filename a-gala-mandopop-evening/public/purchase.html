@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0705">
+<title>Get Tickets | A Gala Mandopop Evening</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="purchase-page">
+<header class="purchase-header">
+  <a href="index.html" class="back-link">← Kembali ke halaman utama</a>
+  <span>A GALA MANDOPOP EVENING</span>
+</header>
+<main class="purchase-main">
+  <div class="purchase-heading">
+    <p class="eyebrow">Official Ticket Order</p>
+    <h1>Pembelian Tiket</h1>
+    <p>Pilih kategori dan jumlah tiket, lengkapi data pemesan, lalu lanjutkan ke pembayaran QRIS.</p>
+  </div>
+
+  <div class="purchase-sponsor"><div class="ticket-available">
+      <span class="ticket-available-label">TICKETS AVAILABLE AT</span>
+      <a class="addtix-wordmark" href="https://addtix.id/" target="_blank" rel="noopener noreferrer" aria-label="ADDTix ticketing">ADD<span>Tix</span></a>
+    </div>
+    <div class="partner-strip">
+      <span class="partner-label">PRESENTED BY</span>
+      <strong>COLOR ASIA LIVE</strong>
+    </div></div>
+
+  <div class="step-indicator" aria-label="Tahapan pembelian">
+    <div class="step active" id="stepDot1"><b>1</b><span>Data & Tiket</span></div>
+    <i></i><div class="step" id="stepDot2"><b>2</b><span>Antrean</span></div>
+    <i></i><div class="step" id="stepDot3"><b>3</b><span>Pembayaran</span></div>
+    <i></i><div class="step" id="stepDot4"><b>4</b><span>Verifikasi</span></div>
+  </div>
+
+  <section class="purchase-card" id="orderStep">
+    <h2>1. Pilih Tiket Anda</h2>
+    <p class="card-intro">Pilih kategori tiket sesuai daftar harga berikut.</p>
+    <div class="price-list">
+      <label class="price-option"><input type="radio" name="category" value="Green" data-price="1050000"><span><b>Green</b><small>Area Green</small></span><strong>Rp1.050.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Bronze" data-price="1250000"><span><b>Bronze</b><small>Area Bronze</small></span><strong>Rp1.250.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Silver" data-price="1650000"><span><b>Silver</b><small>Area Silver</small></span><strong>Rp1.650.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Gold" data-price="2100000"><span><b>Gold</b><small>Area Gold</small></span><strong>Rp2.100.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Platinum" data-price="2450000"><span><b>Platinum</b><small>Area Platinum</small></span><strong>Rp2.450.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Diamond VIP" data-price="2950000"><span><b>Diamond VIP</b><small>Area Diamond VIP</small></span><strong>Rp2.950.000</strong></label>
+      <label class="price-option"><input type="radio" name="category" value="Super VVIP" data-price="4000000"><span><b>Super VVIP</b><small>Area Super VVIP</small></span><strong>Rp4.000.000</strong></label>
+    </div>
+    <div class="buyer-fields">
+      <label>Nama lengkap<input id="buyerName" type="text" autocomplete="name" required placeholder="Nama sesuai identitas"></label>
+      <label>Nomor WhatsApp<input id="buyerPhone" type="tel" autocomplete="tel" required placeholder="Contoh: 081234567890"></label>
+      <label>Jumlah tiket<input id="ticketQty" type="number" min="1" max="8" value="1" required></label>
+    </div>
+    <div class="order-summary">
+      <div><span>Harga tiket</span><strong id="basePrice">Belum dipilih</strong></div>
+      <div><span>Jumlah tiket</span><strong id="qtyLabel">1</strong></div>
+      <div class="summary-total"><span>Total harga tiket</span><strong id="grandTotal">-</strong></div>
+    </div>
+    <p class="purchase-disclaimer">Total dihitung dari harga kategori tiket dikalikan jumlah tiket. Pajak atau biaya lain hanya berlaku apabila diinformasikan secara resmi oleh penyelenggara.</p>
+    <button class="primary-button purchase-button" id="continuePayment" type="button">LANJUT KE PEMBAYARAN <span>→</span></button>
+    <p class="form-error" id="orderError" role="alert"></p>
+  </section>
+
+
+  <section class="purchase-card queue-card" id="queueStep" hidden>
+    <div class="queue-icon" aria-hidden="true">⌛</div>
+    <p class="eyebrow">Pre-payment Queue</p>
+    <h2>Antrean Pembayaran</h2>
+    <p class="queue-copy">Pesanan Anda sudah disiapkan. Periksa nomor antrean berikut sebelum masuk ke halaman pembayaran.</p>
+    <div class="queue-ticket">
+      <span>NOMOR ANTREAN</span>
+      <strong id="queueNumber">-</strong>
+      <small id="queueOrderInfo">Pesanan tiket Anda</small>
+    </div>
+    <div class="queue-status"><span class="queue-pulse"></span> SIAP MENUJU PEMBAYARAN</div>
+    <div class="payment-summary" id="queueSummary"></div>
+    <button class="primary-button purchase-button" id="enterPayment" type="button">LANJUT KE PEMBAYARAN <span>→</span></button>
+    <button class="text-button" id="queueBack" type="button">Kembali dan ubah pesanan</button>
+    <p class="purchase-disclaimer">Catatan: antrean ini merupakan nomor sesi pada halaman ini. Antrean real-time bersama seluruh pengunjung memerlukan server antrean terpusat.</p>
+  </section>
+
+  <section class="purchase-card payment-card" id="paymentStep" hidden>
+    <h2>3. Pembayaran QRIS</h2>
+    <p class="card-intro">Periksa ringkasan pesanan dan bayar sesuai total yang tertera. Buka aplikasi pembayaran, pilih scan QRIS, lalu pindai kode berikut.</p>
+    <div class="payment-summary" id="paymentSummary"></div>
+    <div class="qris-box"><img src="/images/qris-pembayaran.jpg" alt="Kode QRIS pembayaran"></div>
+<div class="manual-amount"><span>Nominal yang harus dibayar</span><strong id="payableAmount">-</strong></div>
+    <p class="purchase-disclaimer">QRIS pada halaman ini adalah QRIS statis. Masukkan nominal pembayaran secara manual di aplikasi Anda. Website tidak menerima notifikasi pembayaran secara otomatis.</p>
+    <button class="primary-button purchase-button" id="paidButton" type="button">SAYA SUDAH MEMBAYAR <span>→</span></button>
+    <button class="text-button" id="backToOrder" type="button">Kembali dan ubah pesanan</button>
+  </section>
+
+  <section class="purchase-card pending-card" id="pendingStep" hidden>
+    <div class="status-symbol">…</div>
+    <p class="eyebrow">Payment Status</p>
+    <h2>4. Menunggu Verifikasi Pembayaran</h2>
+    <p class="pending-copy">Konfirmasi pesanan Anda akan dikirim ke petugas ticketing. Status pesanan tetap menunggu sampai pembayaran diperiksa dan disetujui.</p>
+    <div class="order-code-box"><span>Kode pesanan</span><strong id="orderCode">-</strong><span>Status</span><strong class="pending-label">WAITING FOR PAYMENT VERIFICATION</strong></div>
+    <div class="payment-summary" id="pendingSummary"></div>
+    <button class="primary-button purchase-button" id="sendConfirmation" type="button">KIRIM KONFIRMASI KE WHATSAPP <span>→</span></button>
+    <p class="purchase-disclaimer">Penting: menekan tombol konfirmasi tidak otomatis menjadikan pembayaran berhasil. Status hanya dapat berubah menjadi PAYMENT SUCCESSFUL setelah petugas memverifikasi dana yang diterima.</p>
+    <a class="text-button link-button" href="index.html">Kembali ke halaman utama</a>
+  </section>
+</main>
+<footer><strong>A Gala Mandopop Evening</strong><small>Presented by Color Asia Live</small></footer>
+<script src="purchase.js"></script>
+</body>
+</html>
